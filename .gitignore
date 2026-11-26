@@ -1,0 +1,9 @@
+build/
+build-*/
+Eminus.xcodeproj/
+*.xcresult/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+# Fuentes con licencia: se empaquetan en la app pero no se suben. Copia Allo desde ~/Library/Fonts.
+Resources/Fonts/

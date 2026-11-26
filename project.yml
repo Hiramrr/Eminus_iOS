@@ -1,0 +1,108 @@
+name: Eminus
+options:
+  developmentLanguage: es
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "0.6.0"
+    CURRENT_PROJECT_VERSION: "7"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: 4993MQR6C9
+targets:
+  Eminus:
+    type: application
+    platform: iOS
+    sources: [Sources, Shared, Resources]
+    dependencies:
+      - target: EminusWidgets
+        embed: true
+    entitlements:
+      path: Configuration/Eminus.entitlements
+      properties:
+        com.apple.security.application-groups: [group.mx.hiram.EminusGlass.Experiment]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: mx.hiram.EminusGlass.Experiment
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES:
+          - AppIconBlack
+          - AppIconWhite
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDevelopmentRegion: es
+        INFOPLIST_KEY_CFBundleDisplayName: Eminus
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+    info:
+      path: Configuration/App-Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSSupportsLiveActivities: true
+        UIAppFonts: [Allo-Regular.otf, Allo-Medium.otf, Allo-SemiBold.otf, Allo-Bold.otf, Allo-ExtraBold.otf, Allo-Black.otf]
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [mx.hiram.EminusGlass.Experiment.refresh]
+        CFBundleURLTypes:
+          - CFBundleURLName: mx.hiram.EminusGlass.Experiment
+            CFBundleURLSchemes: [eminusglass]
+  EminusWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [Widgets, Shared]
+    info:
+      path: Configuration/Widgets-Info.plist
+      properties:
+        CFBundleDisplayName: Eminus
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Configuration/Eminus.entitlements
+      properties:
+        com.apple.security.application-groups: [group.mx.hiram.EminusGlass.Experiment]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: mx.hiram.EminusGlass.Experiment.Widgets
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+  EminusUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests
+        excludes: [ModelChecks.swift, EminusChecks.swift, AuthChecks.swift, NativeChecks.swift, SessionTests.swift, SystemChecks.swift, IOSIntegrationTests.swift, PerformanceChecks.swift, MiUVChecks.swift, FileBundleTests.swift, RichTextChecks.swift]
+    dependencies:
+      - target: Eminus
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: mx.hiram.EminusGlass.Experiment.UITests
+        GENERATE_INFOPLIST_FILE: YES
+  EminusTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/SessionTests.swift
+      - path: Tests/IOSIntegrationTests.swift
+      - path: Tests/SystemChecks.swift
+      - path: Tests/FileBundleTests.swift
+    dependencies:
+      - target: Eminus
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: mx.hiram.EminusGlass.Experiment.Tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Eminus:
+    build:
+      targets:
+        Eminus: all
+    test:
+      targets: [EminusTests, EminusUITests]
