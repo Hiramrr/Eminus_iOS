@@ -69,6 +69,8 @@ struct TodayView: View {
                         if let nextDue { NextDueCard(activity: nextDue, now: now) }
                         if showClasses { MiUVTodayCard(now: now) }
                     }
+                    // Cada tarjeta toma su altura natural; sin esto se estiran hasta el largo de la agenda.
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(width: min(max(width * 0.34, 320), 380))
                     .padding(.top, 6)
                 }
@@ -286,7 +288,9 @@ struct NextDueCard: View {
                             .lineLimit(1)
                     }
 
+                    // Solo se estira cuando debe igualar la altura de la tarjeta de al lado.
                     Spacer(minLength: 14)
+                        .frame(maxHeight: fillsHeight ? .infinity : 14)
 
                     ViewThatFits(in: .horizontal) {
                         HStack(alignment: .firstTextBaseline) {
